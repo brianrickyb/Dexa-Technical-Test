@@ -78,17 +78,16 @@ export function AppShell({ portal, nav }: { portal: string; nav: NavItem[] }) {
               )}
             </div>
             {session && (
-              <Badge
-                tone={session.user.role === 'HR_ADMIN' ? 'accent' : 'neutral'}
-                className="hidden sm:inline-flex"
-              >
-                {ROLE_LABELS[session.user.role]}
-              </Badge>
+              <span className="hidden sm:block">
+                <Badge tone={session.user.role === 'HR_ADMIN' ? 'accent' : 'neutral'}>
+                  {ROLE_LABELS[session.user.role]}
+                </Badge>
+              </span>
             )}
             <button
               type="button"
               onClick={logout}
-              className="flex h-8 items-center gap-1.5 rounded-md px-2 text-[13px] text-muted transition-colors duration-[var(--dur-fast)] hover:bg-paper-2 hover:text-ink active:bg-paper-3"
+              className="flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-[13px] whitespace-nowrap text-muted transition-colors duration-[var(--dur-fast)] hover:bg-paper-2 hover:text-ink active:bg-paper-3"
             >
               <SignOutIcon />
               Sign out

@@ -55,7 +55,8 @@ export function DataTable<T>({
 
   return (
     <div>
-      <div className="overflow-x-auto">
+      {/* relative: keeps absolutely positioned bits (sr-only labels) inside the scroll box */}
+      <div className="relative overflow-x-auto">
         <table
           className={cx(
             'w-full border-collapse text-sm transition-opacity duration-[var(--dur-base)]',
