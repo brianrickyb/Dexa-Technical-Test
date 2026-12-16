@@ -5,7 +5,6 @@ import { LoadingState } from '../components/ui/index.ts';
 import { RedirectHome } from '../features/auth/guards.tsx';
 import { LoginPage } from '../features/auth/LoginPage.tsx';
 import { NotFoundPage } from '../pages/NotFoundPage.tsx';
-import { Placeholder } from '../pages/Placeholder.tsx';
 import { RouteErrorPage } from '../pages/RouteErrorPage.tsx';
 
 // Dev-only component gallery; the condition is false in production builds,
@@ -61,13 +60,27 @@ export const router = createBrowserRouter([
           { index: true, element: <RedirectHome /> },
           {
             path: 'employees',
-            element: <Placeholder title="Employees" description="Employee master data." />,
+            lazy: async () => ({
+              Component: (await import('../pages/hr/EmployeesPage.tsx')).EmployeesPage,
+            }),
+          },
+          {
+            path: 'employees/new',
+            lazy: async () => ({
+              Component: (await import('../pages/hr/EmployeeFormPage.tsx')).EmployeeFormPage,
+            }),
+          },
+          {
+            path: 'employees/:id/edit',
+            lazy: async () => ({
+              Component: (await import('../pages/hr/EmployeeFormPage.tsx')).EmployeeFormPage,
+            }),
           },
           {
             path: 'attendance',
-            element: (
-              <Placeholder title="Attendance" description="Clock-ins across all employees." />
-            ),
+            lazy: async () => ({
+              Component: (await import('../pages/hr/AttendancePage.tsx')).AttendancePage,
+            }),
           },
         ],
       },
