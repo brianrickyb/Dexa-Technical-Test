@@ -1,0 +1,42 @@
+{
+  "name": "dexa-wfh-attendance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WFH employee attendance + HR monitoring: NestJS microservices, MySQL, React",
+  "type": "module",
+  "workspaces": [
+    "libs/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @dexa/shared",
+    "build": "npm run build:shared && npm run build -w @dexa/auth-service -w @dexa/employee-service -w @dexa/attendance-service -w @dexa/api-gateway -w @dexa/web",
+    "dev": "npm run build:shared && concurrently -k -n shared,auth,employee,attendance,gateway,web -c gray,blue,magenta,yellow,green,cyan \"npm run dev -w @dexa/shared\" \"npm run dev -w @dexa/auth-service\" \"npm run dev -w @dexa/employee-service\" \"npm run dev -w @dexa/attendance-service\" \"npm run dev -w @dexa/api-gateway\" \"npm run dev -w @dexa/web\"",
+    "test": "npm run build:shared && npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:e2e": "npm run test:e2e -w @dexa/api-gateway"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@nestjs/cli": "^12.0.15",
+    "@nestjs/schematics": "^12.0.0",
+    "@nestjs/testing": "^12.7.0",
+    "@types/node": "^24.0.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^4.1.2"
+  }
+}
