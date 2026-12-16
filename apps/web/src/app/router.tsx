@@ -26,6 +26,8 @@ if (import.meta.env.DEV) {
 export const router = createBrowserRouter([
   {
     errorElement: <RouteErrorPage />,
+    // Shown while the first lazy page chunk loads.
+    hydrateFallbackElement: <LoadingState className="min-h-dvh" />,
     children: [
       { path: '/', element: <RedirectHome /> },
       { path: '/login', element: <LoginPage /> },
@@ -34,17 +36,21 @@ export const router = createBrowserRouter([
         children: [
           {
             path: '/dashboard',
-            element: <Placeholder title="Today" description="Your attendance status for today." />,
+            lazy: async () => ({
+              Component: (await import('../pages/employee/DashboardPage.tsx')).DashboardPage,
+            }),
           },
           {
             path: '/clock-in',
-            element: (
-              <Placeholder title="Clock in" description="Record today's attendance with a photo." />
-            ),
+            lazy: async () => ({
+              Component: (await import('../pages/employee/ClockInPage.tsx')).ClockInPage,
+            }),
           },
           {
             path: '/history',
-            element: <Placeholder title="History" description="Your past clock-ins." />,
+            lazy: async () => ({
+              Component: (await import('../pages/employee/HistoryPage.tsx')).HistoryPage,
+            }),
           },
         ],
       },

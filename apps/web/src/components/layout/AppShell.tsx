@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet, useNavigation } from 'react-router';
 import { useAuth } from '../../features/auth/auth-context.ts';
 import { useMe } from '../../features/auth/use-me.ts';
 import { cx } from '../../lib/cx.ts';
@@ -20,6 +20,7 @@ export interface NavItem {
 export function AppShell({ portal, nav }: { portal: string; nav: NavItem[] }) {
   const { session, logout } = useAuth();
   const me = useMe();
+  const navigation = useNavigation();
   const name = me.data?.employee?.fullName ?? session?.user.email ?? '';
 
   const links = nav.map((item) => (
@@ -50,6 +51,14 @@ export function AppShell({ portal, nav }: { portal: string; nav: NavItem[] }) {
         Skip to content
       </a>
       <header className="sticky top-0 z-30 border-b border-rule bg-paper/90 backdrop-blur-sm">
+        {/* Thin cobalt bar while the next page's code loads. */}
+        <div
+          aria-hidden="true"
+          className={cx(
+            'absolute inset-x-0 top-0 h-0.5 origin-left bg-accent transition-[opacity,transform] duration-[var(--dur-base)] ease-out',
+            navigation.state === 'loading' ? 'scale-x-75 opacity-100' : 'scale-x-0 opacity-0',
+          )}
+        />
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-6">
           <p className="flex shrink-0 items-center gap-2 font-display text-[15px] font-semibold text-ink">
             <span aria-hidden="true" className="size-2.5 rounded-[2px] bg-accent" />
