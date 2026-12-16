@@ -11,7 +11,7 @@ Fullstack technical test for Dexa Group. One repository, two web apps on a share
 The backend is NestJS microservices that talk over TCP behind an HTTP API gateway, on MySQL. The
 front-end is React with its own component library.
 
-![Employee clock-in and HR attendance monitoring](docs/screenshots/overview.png)
+![HR attendance monitoring: every clock-in with its photo](docs/screenshots/hr-attendance.jpg)
 
 ## Contents
 
@@ -465,7 +465,7 @@ docs/screenshots/       screenshots used in this README
 
 | Employee                                          | HR admin                                                |
 | ------------------------------------------------- | ------------------------------------------------------- |
-| ![Sign in](docs/screenshots/login.png)            | ![Employee list](docs/screenshots/hr-employees.png)     |
-| ![Today](docs/screenshots/employee-dashboard.png) | ![Employee form](docs/screenshots/hr-employee-form.png) |
-| ![Clock in](docs/screenshots/clock-in.png)        | ![Attendance](docs/screenshots/hr-attendance.png)       |
-| ![History](docs/screenshots/history.png)          | ![Photo preview](docs/screenshots/photo-preview.png)    |
+| ![Sign in](docs/screenshots/login.jpg)            | ![Employee list](docs/screenshots/hr-employees.jpg)     |
+| ![Today](docs/screenshots/employee-dashboard.jpg) | ![Employee form](docs/screenshots/hr-employee-form.jpg) |
+| ![Clock in](docs/screenshots/clock-in.jpg)        | ![Attendance](docs/screenshots/hr-attendance.jpg)       |
+| ![History](docs/screenshots/history.jpg)          | ![Photo preview](docs/screenshots/photo-preview.jpg)    |
