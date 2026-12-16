@@ -58,3 +58,24 @@ export function formatJakartaDateTime(value: string): string {
     hour12: false,
   }).format(new Date(value));
 }
+
+/** Hour of day (0–23) in Jakarta. */
+export function jakartaHour(date: Date = new Date()): number {
+  return (
+    Number(
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: APP_TIME_ZONE,
+        hour: '2-digit',
+        hour12: false,
+      }).format(date),
+    ) % 24
+  );
+}
+
+export function greetingFor(date: Date = new Date()): string {
+  const hour = jakartaHour(date);
+  if (hour < 4) return 'Good evening';
+  if (hour < 11) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
+}
