@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { addDaysIso, formatJakartaTime, startOfMonthIso, toJakartaIsoDate } from './time.ts';
+import {
+  addDaysIso,
+  formatJakartaTime,
+  greetingFor,
+  startOfMonthIso,
+  toJakartaIsoDate,
+} from './time.ts';
 
 describe('time helpers', () => {
   it('uses the Jakarta calendar date, not UTC', () => {
@@ -17,5 +23,14 @@ describe('time helpers', () => {
   it('formats times in WIB as 24-hour', () => {
     expect(formatJakartaTime('2026-12-16T01:05:09Z')).toBe('08:05');
     expect(formatJakartaTime('2026-12-16T01:05:09Z', true)).toBe('08:05:09');
+  });
+});
+
+describe('greetingFor', () => {
+  it('follows the Jakarta clock', () => {
+    // WIB = UTC+7
+    expect(greetingFor(new Date('2026-12-16T01:00:00Z'))).toBe('Good morning'); // 08:00
+    expect(greetingFor(new Date('2026-12-16T08:51:00Z'))).toBe('Good afternoon'); // 15:51
+    expect(greetingFor(new Date('2026-12-16T12:00:00Z'))).toBe('Good evening'); // 19:00
   });
 });
