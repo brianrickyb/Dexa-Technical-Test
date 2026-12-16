@@ -4,7 +4,7 @@ import { AlertIcon, CheckIcon, CloseIcon, InfoIcon } from './icons.tsx';
 import { ToastContext, type ToastApi, type ToastTone } from './toast-context.ts';
 
 /*
- * Hallmark · component: toast · genre: modern-minimal · theme: Cobalt
+ * Hallmark · component: toast · genre: modern-minimal · theme: custom Dexa
  * Polite live region for success/info; errors use role="alert" and stay on
  * screen longer. Every toast has its own close button.
  */

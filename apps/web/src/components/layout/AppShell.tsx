@@ -14,7 +14,7 @@ export interface NavItem {
 
 /**
  * Shell shared by both portals: a flush top bar with a hairline rule,
- * the portal's links (cobalt underline marks the active one), and the
+ * the portal's links (a Dexa red underline marks the active one), and the
  * signed-in user on the right. On phones the links drop to a second row.
  */
 export function AppShell({ portal, nav }: { portal: string; nav: NavItem[] }) {
@@ -51,7 +51,7 @@ export function AppShell({ portal, nav }: { portal: string; nav: NavItem[] }) {
         Skip to content
       </a>
       <header className="sticky top-0 z-30 border-b border-rule bg-paper/90 backdrop-blur-sm">
-        {/* Thin cobalt bar while the next page's code loads. */}
+        {/* Thin red bar while the next page's code loads. */}
         <div
           aria-hidden="true"
           className={cx(
@@ -61,7 +61,7 @@ export function AppShell({ portal, nav }: { portal: string; nav: NavItem[] }) {
         />
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-6">
           <p className="flex shrink-0 items-center gap-2 font-display text-[15px] font-semibold text-ink">
-            <span aria-hidden="true" className="size-2.5 rounded-[2px] bg-accent" />
+            <span aria-hidden="true" className="size-2.5 rounded-[2px] bg-brand" />
             <span>
               Dexa <span className="font-normal text-muted">· {portal}</span>
             </span>
@@ -79,7 +79,7 @@ export function AppShell({ portal, nav }: { portal: string; nav: NavItem[] }) {
             </div>
             {session && (
               <span className="hidden sm:block">
-                <Badge tone={session.user.role === 'HR_ADMIN' ? 'accent' : 'neutral'}>
+                <Badge tone={session.user.role === 'HR_ADMIN' ? 'info' : 'neutral'}>
                   {ROLE_LABELS[session.user.role]}
                 </Badge>
               </span>

@@ -130,7 +130,7 @@ export default function UiGallery() {
       <Section title="Badge">
         <div className="flex flex-wrap gap-2">
           <Badge>Neutral</Badge>
-          <Badge tone="accent">HR admin</Badge>
+          <Badge tone="info">HR admin</Badge>
           <Badge tone="success" dot>
             Active
           </Badge>

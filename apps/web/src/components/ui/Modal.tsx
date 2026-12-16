@@ -3,7 +3,7 @@ import { cx } from '../../lib/cx.ts';
 import { CloseIcon } from './icons.tsx';
 
 /*
- * Hallmark · component: modal · genre: modern-minimal · theme: Cobalt
+ * Hallmark · component: modal · genre: modern-minimal · theme: custom Dexa
  * Built on the native <dialog>: showModal() gives focus trapping, inert background,
  * Esc to close and focus return to the opener without extra code.
  */

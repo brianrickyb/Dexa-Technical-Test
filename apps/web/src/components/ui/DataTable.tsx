@@ -5,7 +5,7 @@ import { Pagination } from './Pagination.tsx';
 import { EmptyState, ErrorState, Skeleton } from './StatePanels.tsx';
 
 /*
- * Hallmark · component: data-table · genre: modern-minimal · theme: Cobalt
+ * Hallmark · component: data-table · genre: modern-minimal · theme: custom Dexa
  * states: loading (skeleton rows) · refetching (dimmed) · error (retry) · empty · populated
  * The table scrolls sideways inside its card on narrow screens; the page never does.
  */

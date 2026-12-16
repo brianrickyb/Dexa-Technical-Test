@@ -1,72 +1,79 @@
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 */
-/* Hallmark · genre: modern-minimal · macrostructure: Workbench (app shell) · theme: Cobalt
- * tone: utilitarian / technical · anchor hue: 256 (cobalt) · enrichment: none
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 */
+/* Hallmark · genre: modern-minimal · macrostructure: Workbench (app shell) · theme: custom "Dexa"
+ * vibe: Dexa Group corporate red, warm beige paper, navy for focus
+ * paper oklch(96.7% 0.005 48.7) · accent oklch(47.8% 0.162 27.6) red · IBM Plex Sans + IBM Plex Mono
+ * axes: light / grotesk-sans (single family) / warm · tone: utilitarian · enrichment: none
  * nav: N1b bordered top bar · footer: none (app shell)
  * audience: office staff + take-home reviewers · use: clock in fast, manage records
  */
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource/space-grotesk/500.css';
-@import '@fontsource/space-grotesk/600.css';
-@import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 
 /*
  * Design tokens. Tailwind's default palette and font stacks are switched off
  * (`initial`) so every colour and typeface in the app must come from this block.
+ * Colours come from the Dexa Group palette (dexagroup.com).
  */
 @theme {
   --color-*: initial;
   --font-*: initial;
 
-  /* Surfaces: cool engineered near-white, never #fff */
-  --color-paper: oklch(98.5% 0.004 250);
-  --color-surface: oklch(99.6% 0.002 250);
-  --color-paper-2: oklch(96.6% 0.006 252);
-  --color-paper-3: oklch(93.6% 0.008 254);
+  /* Surfaces: a light tint of Dexa beige, white cards */
+  --color-paper: oklch(96.7% 0.005 48.7);
+  --color-surface: oklch(100% 0 0);
+  --color-paper-2: oklch(94.2% 0.01 41.9);
+  --color-paper-3: oklch(86.7% 0.032 53.4);
 
-  /* Lines: hairlines carry the structure; rule-strong meets 3:1 for control borders */
-  --color-rule: oklch(90.5% 0.008 255);
-  --color-rule-2: oklch(84% 0.012 256);
-  --color-rule-strong: oklch(62% 0.016 257);
+  /* Lines: warm hairlines; rule-strong (Dexa brown) meets 3:1 for control borders */
+  --color-rule: oklch(91.3% 0.013 48.6);
+  --color-rule-2: oklch(84.7% 0.021 48.5);
+  --color-rule-strong: oklch(53.2% 0.062 44.1);
 
-  /* Ink */
-  --color-ink: oklch(24% 0.02 258);
-  --color-ink-2: oklch(34% 0.018 257);
-  --color-muted: oklch(50% 0.018 257);
+  /* Ink: Dexa charcoal and grey */
+  --color-ink: oklch(24.4% 0.006 0.6);
+  --color-ink-2: oklch(37.2% 0.002 0);
+  --color-muted: oklch(51% 0 0);
 
-  /* The one signal */
-  --color-accent: oklch(54% 0.2 256);
-  --color-accent-hover: oklch(49% 0.2 256);
-  --color-accent-press: oklch(44% 0.19 256);
-  --color-accent-soft: oklch(95.5% 0.025 256);
-  --color-accent-ink: oklch(98.5% 0.004 250);
-  --color-focus: oklch(54% 0.2 256);
+  /* The one signal: Dexa red, maroon when pressed */
+  --color-accent: oklch(47.8% 0.162 27.6);
+  --color-accent-hover: oklch(42.8% 0.145 27.5);
+  --color-accent-press: oklch(38% 0.105 29.1);
+  --color-accent-soft: oklch(93.1% 0.022 24.4);
+  --color-accent-ink: oklch(100% 0 0);
 
-  /* The one dark beat (login panel) */
-  --color-graphite: oklch(22% 0.016 260);
-  --color-graphite-2: oklch(30% 0.018 260);
-  --color-on-graphite: oklch(94% 0.006 250);
-  --color-on-graphite-muted: oklch(72% 0.014 255);
-  --color-accent-on-graphite: oklch(72% 0.15 256);
+  /* Dexa navy: focus ring and informational tags, so they never read as errors */
+  --color-focus: oklch(39.3% 0.128 255.6);
+  --color-info: oklch(39.3% 0.128 255.6);
+  --color-info-soft: oklch(93.9% 0.016 248);
+
+  /* Dexa logo red: the brand mark square only, never text or buttons */
+  --color-brand: oklch(60.3% 0.235 27);
+
+  /* The one dark beat (login panel): Dexa charcoal */
+  --color-graphite: oklch(31.9% 0.002 325.6);
+  --color-graphite-2: oklch(37.2% 0.002 0);
+  --color-on-graphite: oklch(94.2% 0.01 41.9);
+  --color-on-graphite-muted: oklch(75.9% 0.015 46.2);
+  --color-accent-on-graphite: oklch(72.1% 0.14 24.8);
 
   /* Status: always paired with a text label or icon, never colour alone */
   --color-success: oklch(42% 0.11 155);
   --color-success-soft: oklch(95.5% 0.035 155);
-  --color-warning: oklch(46% 0.1 65);
-  --color-warning-soft: oklch(96% 0.045 85);
-  --color-danger: oklch(48% 0.18 27);
-  --color-danger-hover: oklch(43% 0.17 27);
-  --color-danger-soft: oklch(96% 0.025 25);
+  --color-warning: oklch(50% 0.16 40);
+  --color-warning-soft: oklch(96.3% 0.019 60.2);
+  --color-danger: oklch(50% 0.182 29.5);
+  --color-danger-hover: oklch(44.6% 0.163 29.4);
+  --color-danger-soft: oklch(95.6% 0.019 25.6);
 
-  --color-overlay: oklch(22% 0.016 260 / 0.45);
+  --color-overlay: oklch(24.4% 0.006 0.6 / 0.45);
 
-  /* Type: Space Grotesk display, Inter body, JetBrains Mono for readouts and labels */
-  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  /* Type: IBM Plex, a corporate system family. Sans for headings and body, Mono for readouts and labels */
+  --font-display: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
 
-  /* Tight, ruler-drawn radii */
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 10px;
@@ -101,7 +108,6 @@
     background: var(--color-paper);
     color: var(--color-ink-2);
     font-family: var(--font-body);
-    font-feature-settings: 'cv11', 'ss01';
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -112,7 +118,7 @@
     font-family: var(--font-display);
     font-style: normal;
     color: var(--color-ink);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     overflow-wrap: anywhere;
     min-width: 0;
   }

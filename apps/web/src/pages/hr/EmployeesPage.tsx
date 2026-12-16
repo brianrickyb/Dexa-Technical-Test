@@ -169,7 +169,7 @@ export function EmployeesPage() {
       className: 'hidden lg:table-cell',
       cell: (e) =>
         e.role ? (
-          <Badge tone={e.role === 'HR_ADMIN' ? 'accent' : 'neutral'}>{ROLE_LABELS[e.role]}</Badge>
+          <Badge tone={e.role === 'HR_ADMIN' ? 'info' : 'neutral'}>{ROLE_LABELS[e.role]}</Badge>
         ) : (
           <span className="text-muted">No login</span>
         ),

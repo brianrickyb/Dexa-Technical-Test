@@ -3,7 +3,7 @@ import { cx } from '../../lib/cx.ts';
 import { Spinner } from './icons.tsx';
 
 /*
- * Hallmark · component: button · genre: modern-minimal · theme: Cobalt
+ * Hallmark · component: button · genre: modern-minimal · theme: custom Dexa
  * states: default · hover · focus · active · disabled · loading
  * (error/success are reported next to the action: field errors, Toast)
  */

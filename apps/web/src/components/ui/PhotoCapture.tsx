@@ -5,7 +5,7 @@ import { AlertIcon, CameraIcon, RefreshIcon, UploadIcon } from './icons.tsx';
 import { validatePhoto } from './photo.ts';
 
 /*
- * Hallmark · component: photo-capture · genre: modern-minimal · theme: Cobalt
+ * Hallmark · component: photo-capture · genre: modern-minimal · theme: custom Dexa
  * states: choose · starting camera · live · preview · camera unavailable (file fallback) · invalid file · disabled
  *
  * Takes a still from the webcam with getUserMedia, or falls back to a file

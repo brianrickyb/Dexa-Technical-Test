@@ -4,7 +4,7 @@ import { Field } from './Field.tsx';
 import { controlClasses, describedBy } from './field-styles.ts';
 
 /*
- * Hallmark · component: select · genre: modern-minimal · theme: Cobalt
+ * Hallmark · component: select · genre: modern-minimal · theme: custom Dexa
  * Native <select> for free keyboard, screen-reader and mobile picker support.
  * states: default · hover · focus · disabled · error
  */

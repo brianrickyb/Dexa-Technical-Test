@@ -76,11 +76,11 @@ export function LoginPage() {
       {/* The page's one dark band: product name and the Jakarta clock. */}
       <aside className="flex flex-col justify-between gap-8 bg-graphite px-6 py-8 sm:px-10 lg:px-14 lg:py-12">
         <p className="flex items-center gap-2.5 font-display text-[15px] font-semibold text-on-graphite">
-          <span aria-hidden="true" className="size-2.5 rounded-[2px] bg-accent-on-graphite" />
+          <span aria-hidden="true" className="size-2.5 rounded-[2px] bg-brand" />
           Dexa WFH Attendance
         </p>
         <div className="hidden lg:block">
-          <h1 className="max-w-md text-4xl leading-[1.1] font-semibold text-on-graphite xl:text-5xl">
+          <h1 className="max-w-lg text-4xl leading-[1.1] font-semibold text-balance text-on-graphite xl:text-5xl">
             Clock in from home, with a photo as proof.
           </h1>
           <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-on-graphite-muted">

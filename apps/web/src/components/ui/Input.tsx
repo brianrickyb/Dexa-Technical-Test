@@ -4,7 +4,7 @@ import { Field } from './Field.tsx';
 import { controlClasses, describedBy } from './field-styles.ts';
 
 /*
- * Hallmark · component: input · genre: modern-minimal · theme: Cobalt
+ * Hallmark · component: input · genre: modern-minimal · theme: custom Dexa
  * states: default · hover · focus · disabled · read-only · error
  */
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {

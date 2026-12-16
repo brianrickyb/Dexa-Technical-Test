@@ -6,7 +6,7 @@ import { controlClasses } from './field-styles.ts';
 import { AlertIcon } from './icons.tsx';
 
 /*
- * Hallmark · component: date-range-filter · genre: modern-minimal · theme: Cobalt
+ * Hallmark · component: date-range-filter · genre: modern-minimal · theme: custom Dexa
  * Two native date inputs (YYYY-MM-DD, Jakarta calendar) plus quick presets.
  * states: default · hover · focus · active preset · invalid range
  */
