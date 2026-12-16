@@ -58,3 +58,32 @@ export interface ApiErrorBody {
   path?: string;
   timestamp?: string;
 }
+
+export interface AttendanceEmployee {
+  id: string;
+  employeeCode: string;
+  fullName: string;
+  department: string;
+  /** True if the employee has since been deleted (soft delete). */
+  deleted: boolean;
+}
+
+export interface AttendanceRecord {
+  id: string;
+  employeeId: string;
+  /** Jakarta calendar date, YYYY-MM-DD. */
+  attendanceDate: string;
+  /** ISO instant stamped by the server. */
+  clockInAt: string;
+  notes: string | null;
+  /** Authorized endpoint, e.g. /api/attendance/:id/photo. Needs the bearer token. */
+  photoUrl: string;
+  employee?: AttendanceEmployee | null;
+}
+
+export interface TodayAttendance {
+  date: string;
+  serverTime: string;
+  attended: boolean;
+  attendance: AttendanceRecord | null;
+}
