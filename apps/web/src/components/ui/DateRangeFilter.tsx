@@ -16,6 +16,7 @@ interface Preset {
 }
 
 const PRESETS: Preset[] = [
+  { label: 'Today', range: (today) => ({ from: today, to: today }) },
   { label: '7 days', range: (today) => ({ from: addDaysIso(today, -6), to: today }) },
   { label: '30 days', range: (today) => ({ from: addDaysIso(today, -29), to: today }) },
   { label: 'This month', range: (today) => ({ from: startOfMonthIso(today), to: today }) },
@@ -71,7 +72,7 @@ export function DateRangeFilter({
             className={controlClasses(invalid, 'h-10 px-3 tabular sm:w-40')}
           />
         </div>
-        <div className="flex h-10 w-full items-center gap-0.5 rounded-md border border-rule bg-paper p-0.5 sm:w-auto">
+        <div className="flex w-full flex-wrap items-center gap-0.5 rounded-md border border-rule bg-paper p-0.5 sm:h-10 sm:w-auto sm:flex-nowrap">
           {PRESETS.map((preset) => {
             const range = preset.range(today);
             const active = range.from === value.from && range.to === value.to;
@@ -82,7 +83,7 @@ export function DateRangeFilter({
                 aria-pressed={active}
                 onClick={() => onChange(range)}
                 className={cx(
-                  'h-full flex-1 rounded-sm px-2.5 text-[13px] whitespace-nowrap transition-colors duration-[var(--dur-fast)] sm:flex-none',
+                  'h-8 flex-1 rounded-sm px-2 text-[13px] whitespace-nowrap sm:h-full sm:px-2.5 transition-colors duration-[var(--dur-fast)] sm:flex-none',
                   active
                     ? 'bg-surface font-medium text-ink shadow-[inset_0_0_0_1px_var(--color-rule-2)]'
                     : 'text-muted hover:bg-paper-2 hover:text-ink active:bg-paper-3',

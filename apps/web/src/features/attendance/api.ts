@@ -81,3 +81,18 @@ export function usePhotoBlob(photoUrl: string | undefined) {
     gcTime: 10 * 60_000,
   });
 }
+
+export interface AllAttendanceParams extends AttendanceListParams {
+  employeeId?: string;
+}
+
+/** HR view: every employee's clock-ins, each with an `employee` summary. */
+export function useAllAttendance(params: AllAttendanceParams, enabled = true) {
+  return useQuery({
+    queryKey: [...attendanceKeys.all, 'all', params] as const,
+    queryFn: async () =>
+      (await api.get<Paginated<AttendanceRecord>>('/attendance', { params: compact(params) })).data,
+    enabled,
+    placeholderData: keepPreviousData,
+  });
+}

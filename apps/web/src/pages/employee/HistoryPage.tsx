@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router';
 import { PageHeader } from '../../components/layout/PageHeader.tsx';
 import {
   Button,
@@ -14,8 +13,8 @@ import {
 import { useMyAttendance } from '../../features/attendance/api.ts';
 import { AttendancePhoto } from '../../features/attendance/AttendancePhoto.tsx';
 import { PhotoPreviewModal } from '../../features/attendance/PhotoPreviewModal.tsx';
+import { useRangeParams } from '../../features/attendance/use-range-params.ts';
 import { getErrorMessage } from '../../lib/api.ts';
-import { isIsoDateString } from '../../lib/search-params.ts';
 import { addDaysIso, formatIsoDate, formatJakartaTime, toJakartaIsoDate } from '../../lib/time.ts';
 import type { AttendanceRecord } from '../../lib/types.ts';
 
@@ -26,38 +25,8 @@ function defaultRange(): DateRange {
   return { from: addDaysIso(today, -29), to: today };
 }
 
-/**
- * The filter lives in the URL (?from&to&page) so reload, back/forward and
- * shared links keep it. No params means the last 30 days.
- */
-function useHistoryFilters() {
-  const [params, setParams] = useSearchParams();
-  const hasRange = params.has('from') || params.has('to');
-  const fallback = defaultRange();
-  const range: DateRange = hasRange
-    ? {
-        from: isIsoDateString(params.get('from')) ? params.get('from')! : '',
-        to: isIsoDateString(params.get('to')) ? params.get('to')! : '',
-      }
-    : fallback;
-  const page = Math.max(1, Number(params.get('page')) || 1);
-
-  const update = (next: { range?: DateRange; page?: number }) => {
-    const nextRange = next.range ?? range;
-    const search = new URLSearchParams();
-    // Explicit empty values mean "open-ended", which differs from the default range.
-    search.set('from', nextRange.from);
-    search.set('to', nextRange.to);
-    const nextPage = next.page ?? 1;
-    if (nextPage > 1) search.set('page', String(nextPage));
-    setParams(search, { replace: next.page === undefined });
-  };
-
-  return { range, page, update };
-}
-
 export function HistoryPage() {
-  const { range, page, update } = useHistoryFilters();
+  const { range, page, update } = useRangeParams(defaultRange);
   const [draft, setDraft] = useState<DateRange | null>(null);
   const [preview, setPreview] = useState<AttendanceRecord | null>(null);
 

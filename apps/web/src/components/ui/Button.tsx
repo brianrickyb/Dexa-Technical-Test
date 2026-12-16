@@ -7,7 +7,7 @@ import { Spinner } from './icons.tsx';
  * states: default · hover · focus · active · disabled · loading
  * (error/success are reported next to the action: field errors, Toast)
  */
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'danger-ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -37,6 +37,9 @@ const variants: Record<ButtonVariant, string> = {
   ghost:
     'border-transparent bg-transparent text-ink-2 hover:bg-paper-2 hover:text-ink ' +
     'active:bg-paper-3 disabled:text-muted disabled:hover:bg-transparent',
+  'danger-ghost':
+    'border-transparent bg-transparent text-danger hover:bg-danger-soft ' +
+    'active:bg-danger-soft disabled:text-muted disabled:hover:bg-transparent',
   danger:
     'border-danger bg-danger text-accent-ink hover:border-danger-hover hover:bg-danger-hover ' +
     'disabled:border-rule-2 disabled:bg-paper-3 disabled:text-muted',
