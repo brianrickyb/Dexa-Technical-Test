@@ -71,7 +71,7 @@ export function DateRangeFilter({
             className={controlClasses(invalid, 'h-10 px-3 tabular sm:w-40')}
           />
         </div>
-        <div className="flex h-10 items-center gap-0.5 rounded-md border border-rule bg-paper p-0.5">
+        <div className="flex h-10 w-full items-center gap-0.5 rounded-md border border-rule bg-paper p-0.5 sm:w-auto">
           {PRESETS.map((preset) => {
             const range = preset.range(today);
             const active = range.from === value.from && range.to === value.to;
@@ -82,7 +82,7 @@ export function DateRangeFilter({
                 aria-pressed={active}
                 onClick={() => onChange(range)}
                 className={cx(
-                  'h-full rounded-sm px-2.5 text-[13px] whitespace-nowrap transition-colors duration-[var(--dur-fast)]',
+                  'h-full flex-1 rounded-sm px-2.5 text-[13px] whitespace-nowrap transition-colors duration-[var(--dur-fast)] sm:flex-none',
                   active
                     ? 'bg-surface font-medium text-ink shadow-[inset_0_0_0_1px_var(--color-rule-2)]'
                     : 'text-muted hover:bg-paper-2 hover:text-ink active:bg-paper-3',
