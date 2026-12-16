@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Navigate, useLocation, useNavigate } from 'react-router';
+import { Navigate, useLocation } from 'react-router';
 import { z } from 'zod';
 import { Button, EyeIcon, EyeOffIcon, Input } from '../../components/ui/index.ts';
 import { AlertIcon } from '../../components/ui/icons.tsx';
@@ -28,7 +28,6 @@ const showDemoAccounts = import.meta.env.VITE_SHOW_DEMO_ACCOUNTS !== 'false';
 
 export function LoginPage() {
   const { session, login } = useAuth();
-  const navigate = useNavigate();
   const location = useLocation();
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -43,14 +42,20 @@ export function LoginPage() {
     defaultValues: { email: '', password: '' },
   });
 
-  if (session) return <Navigate to={homePathFor(session.user.role)} replace />;
+  // Signed in (or just signed in): go back to the page that sent us here, else home.
+  // RequireRole bounces a page from the other portal to the user's own home.
+  if (session) {
+    const from = (location.state as { from?: string } | null)?.from;
+    return (
+      <Navigate to={from && from !== '/login' ? from : homePathFor(session.user.role)} replace />
+    );
+  }
 
   const onSubmit = handleSubmit(async ({ email, password }) => {
     setFormError(null);
     try {
-      const next = await login(email.toLowerCase(), password);
-      const from = (location.state as { from?: string } | null)?.from;
-      navigate(from && from !== '/login' ? from : homePathFor(next.user.role), { replace: true });
+      // On success the session updates and the redirect above takes over.
+      await login(email.toLowerCase(), password);
     } catch (error) {
       setFormError(
         getErrorStatus(error) === 401
