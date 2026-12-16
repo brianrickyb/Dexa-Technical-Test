@@ -1,0 +1,32 @@
+{
+  "name": "@dexa/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contracts shared by the gateway and microservices: message patterns, payload types, RPC error handling, enums",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./demo-data": {
+      "types": "./dist/demo-data/index.d.ts",
+      "default": "./dist/demo-data/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/microservices": "^12.0.0",
+    "rxjs": "^7.8.0"
+  }
+}
