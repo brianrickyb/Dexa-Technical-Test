@@ -34,3 +34,15 @@ export async function apiError(status: number, message: string) {
     data: { statusCode: status, error: '', message },
   });
 }
+
+/** Stores a signed-in session the way AuthProvider reads it on start-up. */
+export function signInAs(role: 'EMPLOYEE' | 'HR_ADMIN', employeeId = 'admin-id') {
+  localStorage.setItem(
+    'dexa.session',
+    JSON.stringify({
+      accessToken: 'token',
+      expiresAt: Date.now() + 3_600_000,
+      user: { id: 'user-id', employeeId, email: 'hr.admin@example.com', role },
+    }),
+  );
+}
