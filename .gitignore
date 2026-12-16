@@ -25,3 +25,6 @@ Thumbs.db
 
 # the original brief PDF stays local
 /*.pdf
+
+# Design-tool scratch files
+.hallmark/
