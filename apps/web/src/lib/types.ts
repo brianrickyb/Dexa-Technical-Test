@@ -87,3 +87,21 @@ export interface TodayAttendance {
   attended: boolean;
   attendance: AttendanceRecord | null;
 }
+
+export interface Employee {
+  id: string;
+  employeeCode: string;
+  fullName: string;
+  email: string;
+  phone: string | null;
+  department: string;
+  position: string;
+  /** YYYY-MM-DD */
+  joinDate: string;
+  isActive: boolean;
+  /** null if the employee has no login account. */
+  role: Role | null;
+  lastLoginAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
