@@ -88,9 +88,9 @@ export function AttendancePage() {
       key: 'date',
       header: 'Date',
       cell: (r) => (
-        <div className="whitespace-nowrap">
+        <div className="sm:whitespace-nowrap">
           <p className="text-ink">{formatIsoDate(r.attendanceDate)}</p>
-          <p className="font-mono text-xs text-muted tabular md:hidden">
+          <p className="font-mono text-xs whitespace-nowrap text-muted tabular md:hidden">
             {formatJakartaTime(r.clockInAt)} WIB
           </p>
         </div>

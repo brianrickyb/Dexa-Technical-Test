@@ -132,7 +132,8 @@ export function EmployeesPage() {
       key: 'name',
       header: 'Employee',
       cell: (e) => (
-        <div className="min-w-0">
+        // Table cells grow to their content, so phones cap the width for truncate to work
+        <div className="max-w-[calc(100vw-12rem)] min-w-0 sm:max-w-none">
           <p className="truncate font-medium text-ink">
             {e.fullName}
             {isSelf(e) && <span className="ml-1.5 text-xs font-normal text-muted">(you)</span>}
@@ -150,7 +151,9 @@ export function EmployeesPage() {
       key: 'code',
       header: 'Code',
       className: 'hidden sm:table-cell',
-      cell: (e) => <span className="font-mono text-[13px] text-ink">{e.employeeCode}</span>,
+      cell: (e) => (
+        <span className="font-mono text-[13px] whitespace-nowrap text-ink">{e.employeeCode}</span>
+      ),
     },
     {
       key: 'job',
@@ -202,7 +205,8 @@ export function EmployeesPage() {
         const self = isSelf(e);
         const busy = setStatus.isPending && setStatus.variables?.id === e.id;
         return (
-          <div className="flex justify-end gap-1">
+          // Below lg the actions stack so the row fits without sideways scrolling
+          <div className="flex flex-col items-end gap-0.5 lg:flex-row lg:justify-end lg:gap-1">
             <Link
               to={`/hr/employees/${e.id}/edit`}
               className={cx(linkButton, 'text-ink-2 hover:bg-paper-2 hover:text-ink')}

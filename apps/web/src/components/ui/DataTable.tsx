@@ -72,7 +72,7 @@ export function DataTable<T>({
                   key={column.key}
                   scope="col"
                   className={cx(
-                    'label-mono h-10 px-4 font-medium whitespace-nowrap text-muted',
+                    'label-mono h-10 px-3 sm:px-4 font-medium whitespace-nowrap text-muted',
                     alignClass[column.align ?? 'left'],
                     column.className,
                   )}
@@ -87,7 +87,7 @@ export function DataTable<T>({
               Array.from({ length: skeletonRows }, (_, rowIndex) => (
                 <tr key={rowIndex} className="border-b border-rule last:border-0">
                   {columns.map((column) => (
-                    <td key={column.key} className={cx('h-14 px-4', column.className)}>
+                    <td key={column.key} className={cx('h-14 px-3 sm:px-4', column.className)}>
                       <Skeleton className="h-3.5 w-3/4 max-w-40" />
                     </td>
                   ))}
@@ -102,7 +102,7 @@ export function DataTable<T>({
                   <td
                     key={column.key}
                     className={cx(
-                      'h-14 px-4 py-2 align-middle text-ink-2',
+                      'h-14 px-3 py-2 sm:px-4 align-middle text-ink-2',
                       alignClass[column.align ?? 'left'],
                       column.className,
                     )}

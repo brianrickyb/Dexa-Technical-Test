@@ -41,7 +41,7 @@ export function DateRangeFilter({
     <fieldset className={cx('flex min-w-0 flex-col gap-2', className)}>
       <legend className="sr-only">Date range</legend>
       <div className="flex flex-wrap items-end gap-2">
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-none">
+        <div className="flex min-w-0 flex-1 basis-32 flex-col gap-1.5 sm:flex-none sm:basis-auto">
           <label htmlFor={`${id}-from`} className="text-[13px] font-medium text-ink">
             From
           </label>
@@ -56,7 +56,7 @@ export function DateRangeFilter({
             className={controlClasses(invalid, 'h-10 px-3 tabular sm:w-40')}
           />
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-none">
+        <div className="flex min-w-0 flex-1 basis-32 flex-col gap-1.5 sm:flex-none sm:basis-auto">
           <label htmlFor={`${id}-to`} className="text-[13px] font-medium text-ink">
             To
           </label>

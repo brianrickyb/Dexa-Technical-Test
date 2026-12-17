@@ -52,7 +52,7 @@ export function HistoryPage() {
       key: 'date',
       header: 'Date',
       cell: (r) => (
-        <span className="font-medium whitespace-nowrap text-ink">
+        <span className="font-medium text-ink sm:whitespace-nowrap">
           {formatIsoDate(r.attendanceDate)}
         </span>
       ),
@@ -61,7 +61,7 @@ export function HistoryPage() {
       key: 'time',
       header: 'Clock-in',
       cell: (r) => (
-        <span className="font-mono text-[13px] text-ink tabular">
+        <span className="font-mono text-[13px] whitespace-nowrap text-ink tabular">
           {formatJakartaTime(r.clockInAt)} WIB
         </span>
       ),

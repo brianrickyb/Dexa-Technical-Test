@@ -96,7 +96,7 @@ export function AppShell({ portal, nav }: { portal: string; nav: NavItem[] }) {
         </div>
         <nav
           aria-label="Main"
-          className="flex h-11 items-stretch gap-5 overflow-x-auto border-t border-rule px-4 sm:hidden"
+          className="flex h-11 items-stretch gap-5 overflow-x-auto overflow-y-hidden border-t border-rule px-4 sm:hidden"
         >
           {links}
         </nav>
