@@ -13,6 +13,9 @@ COPY apps/attendance-service/package.json apps/attendance-service/
 COPY apps/web/package.json apps/web/
 RUN npm ci --ignore-scripts
 COPY apps/web apps/web
+# Vite reads VITE_* at build time; "false" hides the demo-account shortcuts.
+ARG VITE_SHOW_DEMO_ACCOUNTS=true
+ENV VITE_SHOW_DEMO_ACCOUNTS=$VITE_SHOW_DEMO_ACCOUNTS
 RUN npm run build -w @dexa/web
 
 FROM nginx:1.29-alpine

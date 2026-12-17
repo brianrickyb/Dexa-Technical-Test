@@ -73,8 +73,8 @@ is left empty so you can clock in yourself.
 | Employee | `rina.wijaya@example.com`   | `Employee@123` |
 | Employee | `fajar.nugroho@example.com` | `Employee@123` |
 
-The sign-in page also has one-click buttons for these accounts (hidden when the web image is
-built with `VITE_SHOW_DEMO_ACCOUNTS=false`).
+The sign-in page also has one-click buttons for these accounts. To hide them, set
+`VITE_SHOW_DEMO_ACCOUNTS=false` in `.env` and rebuild (`docker compose up --build`).
 
 **A two-minute tour:**
 
@@ -305,8 +305,9 @@ apps/web/src/
   rules again.
 - **Filters live in the URL** (`?from=…&to=…&employeeId=…&page=2`), so a filtered view survives
   a refresh and can be shared.
-- **Every page has loading, empty and error states** and fits a phone screen (checked at
-  375 px): wide tables scroll inside their own box.
+- **Every page has loading, empty and error states** and fits a phone screen (checked from
+  320 px up): on narrow screens tables drop secondary columns and stack row actions instead of
+  scrolling sideways.
 - **Photos are private**: they are loaded with the bearer token and shown as object URLs, never
   as public image links.
 
